@@ -7,9 +7,9 @@
     name="description"
     content="עידן וצוות EUCA מתכננים ובונים פרגולות, דקים וחיפויי אקליפטוס לבתים ולעסקים ברחבי הארץ עד באר שבע."
   />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="src/styles/site.css" />
   <meta name="theme-color" content="#222d25" />
-  <link rel="icon" href="assets/icon.svg" />
+  <link rel="icon" href="assets/brand/icon.svg" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -36,13 +36,13 @@
       <section id="home">
         <img
           id="cover"
-          src="assets/0.webp"
+          src="assets/projects/balcony-cladding.webp"
           alt="חיפוי סנדות במרפסת שמש"
           fetchpriority="high"
         />
         <header>
           <a href="#home"
-            ><img class="logo" src="assets/logo.png" alt="EUCA"
+            ><img class="logo" src="assets/brand/logo.png" alt="EUCA"
           /></a>
 
           <a
@@ -87,8 +87,8 @@
           </button>
           <nav id="nav">
             <a href="#home">בית</a><a href="#projects">פרויקטים</a
-            ><a href="#services">שירותים</a><a href="#about">אודות</a
-            ><a href="#contact">צור קשר</a>
+            ><a href="#services">שירותים</a><a href="#process">איך זה עובד?</a
+            ><a href="#about">אודות</a><a href="#contact">צור קשר</a>
           </nav>
         </header>
         <div class="intro">
@@ -98,9 +98,23 @@
             פרגולות, דקים וחיפויים למרפסת ולגינה.<br />עידן וצוות EUCA מלווים
             אתכם מהתכנון ועד ההתקנה.
           </p>
-          <a class="pill" href="#projects"
-            >לפרויקטים שלנו <svg><use href="#arrow" /></svg
-          ></a>
+          <div class="actions">
+            <a class="pill" href="#projects"
+              >לפרויקטים שלנו <svg><use href="#arrow" /></svg></a
+            ><a class="call" href="tel:+972526503453"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path
+                  d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 2-3 2Q5 19 3 6q0-3 2-3Z"
+                /></svg
+              >חייגו לעידן</a
+            >
+          </div>
         </div>
         <div class="base">
           <a href="#projects"
@@ -113,7 +127,8 @@
                 <svg><use href="#arrow" /></svg></button
               ><button aria-label="לתמונה הקודמת">
                 <svg><use href="#arrow" /></svg></button
-              ><span aria-live="polite">01</span><i></i>05
+              ><button id="heroPlay" aria-label="השהיית התמונות"></button
+              ><span>01</span><i></i>05
             </div>
           </div>
         </div>
@@ -140,26 +155,85 @@
             <summary>פרגולות וקירויים</summary>
             מתכננים את ההצללה לפי כיוון השמש, גודל המרפסת ואופי השימוש בחצר.
             בחירת המרווחים בין הסנדות קובעת כמה אור יעבור פנימה.
+            <a
+              class="inquiry"
+              href="https://wa.me/972526503453?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20EUCA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5%20%D7%90%D7%99%D7%AA%D7%9A%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%A2%D7%A5.%20%D7%9E%D7%AA%D7%99%20%D7%A0%D7%95%D7%97%20%D7%9C%D7%9A%20%D7%9C%D7%93%D7%91%D7%A8%3F"
+              >להתייעצות בוואטסאפ ←</a
+            >
           </details>
           <details>
             <summary>דקים ומדרגות</summary>
             בונים משטחי עץ לפינות ישיבה, שבילים ומדרגות שמחברים בין מפלסי הגינה.
+            <a
+              class="inquiry"
+              href="https://wa.me/972526503453?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20EUCA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5%20%D7%90%D7%99%D7%AA%D7%9A%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%A2%D7%A5.%20%D7%9E%D7%AA%D7%99%20%D7%A0%D7%95%D7%97%20%D7%9C%D7%9A%20%D7%9C%D7%93%D7%91%D7%A8%3F"
+              >להתייעצות בוואטסאפ ←</a
+            >
           </details>
           <details>
             <summary>חיפויי סנדות</summary>
             מחפים תקרות וחזיתות בסנדות אקליפטוס. ההבדלים הטבעיים בין הגזעים
             מעניקים לכל משטח מרקם משלו.
+            <a
+              class="inquiry"
+              href="https://wa.me/972526503453?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20EUCA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5%20%D7%90%D7%99%D7%AA%D7%9A%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%A2%D7%A5.%20%D7%9E%D7%AA%D7%99%20%D7%A0%D7%95%D7%97%20%D7%9C%D7%9A%20%D7%9C%D7%93%D7%91%D7%A8%3F"
+              >להתייעצות בוואטסאפ ←</a
+            >
           </details>
           <details>
             <summary>גדרות ושערים</summary>
             מתאימים את הגובה, המרווחים וגוון העץ למראה הכניסה ולמידת הפרטיות
             הרצויה.
+            <a
+              class="inquiry"
+              href="https://wa.me/972526503453?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20EUCA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5%20%D7%90%D7%99%D7%AA%D7%9A%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%A2%D7%A5.%20%D7%9E%D7%AA%D7%99%20%D7%A0%D7%95%D7%97%20%D7%9C%D7%9A%20%D7%9C%D7%93%D7%91%D7%A8%3F"
+              >להתייעצות בוואטסאפ ←</a
+            >
           </details>
+        </div>
+      </section>
+
+      <section id="process" aria-labelledby="processTitle">
+        <div>
+          <small>מהשיחה הראשונה ועד הבורג האחרון</small>
+          <h2 id="processTitle">איך זה עובד?</h2>
+          <div class="actions">
+            <a
+              class="pill"
+              href="https://wa.me/972526503453?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20EUCA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5%20%D7%90%D7%99%D7%AA%D7%9A%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%A2%D7%A5.%20%D7%9E%D7%AA%D7%99%20%D7%A0%D7%95%D7%97%20%D7%9C%D7%9A%20%D7%9C%D7%93%D7%91%D7%A8%3F"
+              >מתחילים בוואטסאפ ←</a
+            ><a class="call" href="tel:+972526503453"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path
+                  d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 2-3 2Q5 19 3 6q0-3 2-3Z"
+                /></svg
+              >חייגו לעידן</a
+            >
+          </div>
+        </div>
+        <div id="player">
+          <div id="track" role="group" aria-label="בחירת שלב"></div>
+          <div id="story">
+            <h3></h3>
+            <p></p>
+          </div>
+          <div class="playbar">
+            <button id="prev" aria-label="השלב הקודם">→</button
+            ><button id="stepPlay" aria-label="השהיית השלבים"></button
+            ><button id="next" aria-label="השלב הבא">←</button
+            ><b id="count"></b>
+          </div>
         </div>
       </section>
       <section id="about">
         <img
-          src="assets/1.webp"
+          src="assets/projects/shade-ceiling.webp"
           loading="lazy"
           alt="אור שמש עובר בין סנדות האקליפטוס"
         />
@@ -178,7 +252,7 @@
           <a
             class="pill"
             href="https://wa.me/972526503453?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20EUCA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5%20%D7%90%D7%99%D7%AA%D7%9A%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%A2%D7%A5.%20%D7%9E%D7%AA%D7%99%20%D7%A0%D7%95%D7%97%20%D7%9C%D7%9A%20%D7%9C%D7%93%D7%91%D7%A8%3F"
-            >דברו איתי בוואטסאפ ↖</a
+            >דברו איתי בוואטסאפ ←</a
           >
         </article>
       </section>
@@ -194,7 +268,7 @@
         <a
           class="pill"
           href="https://wa.me/972526503453?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20EUCA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5%20%D7%90%D7%99%D7%AA%D7%9A%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%A2%D7%A5.%20%D7%9E%D7%AA%D7%99%20%D7%A0%D7%95%D7%97%20%D7%9C%D7%9A%20%D7%9C%D7%93%D7%91%D7%A8%3F"
-          >שליחת הודעה בוואטסאפ ↖</a
+          >שליחת הודעה בוואטסאפ ←</a
         >
       </article>
       <address>
@@ -233,6 +307,6 @@
         באתר ובאיזה מכשיר נתקלתם בבעיה.
       </p>
     </dialog>
-    <script src="app.js"></script>
+    <script src="src/scripts/site.js"></script>
   </body>
 </html>
