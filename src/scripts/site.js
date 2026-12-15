@@ -4,75 +4,90 @@ const photos = [
     title: "חיפוי מרפסת בסנדות",
     category: "cladding",
     alt: "סנדות אקליפטוס על חזית ותקרה מעל פינת אוכל במרפסת",
+    description:
+      "סנדות אקליפטוס עוטפות את חזית המרפסת וממשיכות אל התקרה מעל שולחן האוכל.",
   },
   {
     slug: "entrance-pergola",
     title: "פרגולה בכניסה לספא בקיסריה",
     category: "pergolas",
     alt: "קורות אקליפטוס עגולות תומכות בגג הכניסה",
+    description:
+      "עמודי אקליפטוס עגולים וקירוי סנדות מסמנים את הכניסה לספא מעל מעקה הזכוכית.",
   },
   {
     slug: "garden-deck",
     title: "דק בגינה",
     category: "decks",
     alt: "דק ארוך בין עצי הגינה לגדר חיה",
+    description: "לוחות עץ לאורך הגינה מחברים את פתח הבית עם השביל שבין העצים.",
   },
   {
     slug: "pendant-pergola",
     title: "פינת ישיבה בתל אביב",
     category: "pergolas",
     alt: "פרגולת אקליפטוס עם מנורות קלועות מעל פינת ישיבה",
+    description:
+      "מנורות קלועות תלויות בין קורות האקליפטוס ומאירות את הספה ואת שולחנות העץ.",
   },
   {
     slug: "garden-pergola",
     title: "פרגולה בחצר",
     category: "pergolas",
     alt: "קירוי עץ מעל דלפק בגינה",
+    description:
+      "קורות עץ פתוחות מעל הדלפק משאירות מקום לצמחייה ולאור בין הסנדות.",
   },
   {
     slug: "shade-ceiling",
     title: "קירוי בסנדות",
     category: "cladding",
     alt: "אור שמש עובר דרך סנדות מעל מאוורר תקרה",
+    description:
+      "מרווחים צרים בין הסנדות מכניסים פסי אור לתקרה שמעל פינת הישיבה.",
   },
   {
     slug: "timber-stairs",
     title: "מדרגות עץ",
     category: "decks",
     alt: "מדרגות עץ רחבות לצד מעקה מתכת",
+    description: "מדרגות עץ רחבות מלוות את העלייה מהחצר אל הרחבה העליונה.",
   },
   {
     slug: "garden-steps",
     title: "דק מדורג",
     category: "decks",
     alt: "מדרגות נמוכות מחברות דק עם שביל עץ בדשא",
+    description: "שתי מדרגות עץ מחברות את הדק עם השביל שעובר לצד הדשא.",
   },
   {
     slug: "courtyard-deck",
     title: "רחבת עץ",
     category: "decks",
     alt: "רחבת דק מוארת בשרשרת נורות",
+    description: "דק עץ התחום בגדר יוצר פינה לאירוח מתחת לשרשרת האורות.",
   },
   {
     slug: "outdoor-kitchen",
     title: "הצללה למטבח חוץ",
     category: "pergolas",
     alt: "פרגולת סנדות מעל מטבח חוץ בחצר מרוצפת",
+    description: "עמודים עגולים נושאים את קירוי הסנדות מעל משטח העבודה והגריל.",
   },
   {
     slug: "terrace-pergola",
     title: "פרגולה מול הנוף",
     category: "pergolas",
     alt: "פרגולה מעל פינת ישיבה במרפסת פתוחה לנוף",
+    description:
+      "פרגולת עץ פתוחה לכיוון הנוף, עם סנדות מעל פינת הישיבה במרפסת.",
   },
 ];
 const find = (s) => document.querySelector(s);
 const src = (i) => "assets/projects/" + photos[i].slug + ".webp";
-const dialog = find("#gallery"),
-  cover = find("#cover"),
+const cover = find("#cover"),
   menu = find("#menu");
-let slide = 0,
-  current = 0;
+let slide = 0;
 function rotate(step) {
   slide = (slide + step + 5) % 5;
   const previous = cover.cloneNode();
@@ -80,6 +95,7 @@ function rotate(step) {
   previous.className = "previous";
   previous.alt = "";
   cover.after(previous);
+  cover.removeAttribute("srcset");
   cover.src = src(slide);
   cover
     .decode()
@@ -103,68 +119,6 @@ function toggle(open) {
 }
 menu.onclick = () => toggle(menu.getAttribute("aria-expanded") === "false");
 find("nav").onclick = () => toggle(false);
-function show(index) {
-  current = (index + visible.length) % visible.length;
-  const photo = visible[current];
-  const img = find("#gallery img");
-  img.src = src(photo);
-  img.alt = photos[photo].alt;
-  find("#gallery span").textContent = photos[photo].title;
-  if (!dialog.open) dialog.showModal();
-  document.body.style.overflow = "hidden";
-}
-dialog.onclose = () => (document.body.style.overflow = "");
-find("#gallery button").onclick = () => dialog.close();
-find("#gallery div button").onclick = () => show(current - 1);
-find("#gallery button:last-child").onclick = () => show(current + 1);
-document.onkeydown = (e) => {
-  if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-    toggle(false);
-    menu.focus();
-  }
-  if (dialog.open && ["ArrowLeft", "ArrowRight"].includes(e.key))
-    show(current + (e.key === "ArrowLeft" ? 1 : -1));
-};
-let visible = photos.map((_, i) => i);
-photos.forEach(({ title, alt }, i) => {
-  const card = document.createElement("button");
-  card.innerHTML =
-    '<img loading="lazy" alt="' +
-    alt +
-    '" src="' +
-    src(i) +
-    '"><span>←</span>' +
-    title;
-  card.hidden = i >= 6;
-  card.onclick = () => show(visible.indexOf(i));
-  find("#grid").append(card);
-});
-const filters = document.querySelectorAll(".filters button");
-const cards = Array.from(document.querySelectorAll("#grid button"));
-filters.forEach(
-  (button) =>
-    (button.onclick = () => {
-      const category = button.dataset.category;
-      filters.forEach((item) =>
-        item.setAttribute("aria-pressed", item === button),
-      );
-      visible = cards
-        .map((_, i) => i)
-        .filter((i) => !category || photos[i].category === category);
-      cards.forEach(
-        (card, i) =>
-          (card.hidden = !visible.includes(i) || (!category && i >= 6)),
-      );
-      find("#more").hidden = Boolean(category);
-    }),
-);
-find("#more").onclick = (e) => {
-  document
-    .querySelectorAll("#grid button")
-    .forEach((card) => (card.hidden = false));
-  e.currentTarget.hidden = true;
-  cards[6].focus();
-};
 function swipe(el, move) {
   let x, y;
   el.addEventListener("touchstart", (e) => {
@@ -181,7 +135,6 @@ function swipe(el, move) {
   });
 }
 swipe(find("#home"), manualPhoto);
-swipe(dialog, (d) => show(current + d));
 
 const preferences = find("#preferences");
 find("#access").onclick = find("#statement").onclick = () => {
@@ -335,13 +288,95 @@ find("#prev").onclick = () => selectStep(stage - 1);
 find("#next").onclick = () => selectStep(stage + 1);
 swipe(find("#story"), (d) => selectStep(stage + d));
 renderStep(0);
-document.querySelectorAll(".inquiry").forEach((link) => {
-  const service = link.closest("details").querySelector("summary").textContent;
-  link.href =
-    "https://wa.me/972526503453?text=" +
-    encodeURIComponent(
-      "היי עידן, הגעתי דרך האתר של EUCA ואשמח להתייעץ איתך בנושא " +
-        service +
-        ". מתי נוח לך לדבר?",
-    );
+
+const whatsapp = (text) =>
+  "https://wa.me/972526503453?text=" + encodeURIComponent(text);
+const siteURL = new URL("./", location.href).href;
+const hello = "היי עידן, הגעתי דרך האתר של EUCA";
+find("#partnerLink").href = whatsapp(
+  hello +
+    " ואשמח לדבר על שיתוף פעולה מקצועי. מתי נוח לך לעבור יחד על התוכניות?",
+);
+const header = find("header");
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    toggle(false);
+    menu.focus();
+  }
 });
+document.addEventListener("click", (e) => {
+  if (!header.contains(e.target)) toggle(false);
+});
+const dock = find("#dock"),
+  wood = find("#wood figure"),
+  contact = find("#contact");
+function updateScroll() {
+  const top = scrollY > 50;
+  if (header.classList.contains("compact") !== top)
+    header.classList.toggle("compact", top);
+  dock.hidden = !(
+    find("#home").getBoundingClientRect().bottom <= 80 &&
+    contact.getBoundingClientRect().top > innerHeight
+  );
+  const offset = wood.getBoundingClientRect().top - innerHeight / 2;
+  if (Math.abs(offset) < innerHeight * 1.5)
+    wood.style.setProperty(
+      "--shift",
+      reduced() ? "0px" : Math.max(-22, Math.min(22, offset * 0.055)) + "px",
+    );
+}
+let scheduled = false;
+function onScroll() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(() => {
+    updateScroll();
+    scheduled = false;
+  });
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", onScroll);
+new ResizeObserver(onScroll).observe(document.body);
+updateScroll();
+const reveal = new IntersectionObserver((entries) =>
+  entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    reveal.unobserve(target);
+    if (!reduced())
+      target.animate(
+        [
+          { opacity: 0.55, transform: "translateY(15px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 550, easing: "ease-out" },
+      );
+  }),
+);
+document
+  .querySelectorAll("section:not(#home) h2,.profile")
+  .forEach((el) => reveal.observe(el));
+
+if (settings.reviews.length) {
+  const section = find("#reviews");
+  section.hidden = false;
+  let index = 0;
+  function display(delta) {
+    index = (index + delta + settings.reviews.length) % settings.reviews.length;
+    const { text, credit, slug } = settings.reviews[index];
+    const project = photos.find((p) => p.slug === slug);
+    section.querySelector("blockquote").textContent = "״" + text + "״";
+    section.querySelector("figcaption").textContent = credit;
+    const image = section.querySelector("img");
+    image.hidden = !project;
+    if (project) {
+      image.src = "assets/thumbs/" + project.slug + ".webp";
+      image.alt = project.alt;
+    }
+    section.querySelector("span").textContent =
+      index + 1 + " מתוך " + settings.reviews.length;
+  }
+  section.querySelector(".actions").hidden = settings.reviews.length < 2;
+  section.querySelector("button").onclick = () => display(-1);
+  section.querySelector("button:last-child").onclick = () => display(1);
+  display(0);
+}

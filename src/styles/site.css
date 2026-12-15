@@ -12,7 +12,7 @@ html {
 }
 body {
   margin: 0;
-  background: #f7f5ed;
+  background: #f7f4ec;
   color: #232920;
   font:
     18px Heebo,
@@ -79,15 +79,13 @@ nav,
 .pill,
 .base a,
 footer div,
-dialog div,
 small {
   display: flex;
   align-items: center;
 }
 header,
 .base,
-footer div,
-dialog div {
+footer div {
   justify-content: space-between;
 }
 header {
@@ -216,30 +214,6 @@ h2 {
   font-size: clamp(38px, 5vw, 88px);
   margin-bottom: 40px;
 }
-#grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px 20px;
-}
-#grid button {
-  align-self: start;
-  text-align: right;
-  font-size: 22px;
-}
-#grid img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  margin-bottom: 12px;
-  transition: 0.3s;
-}
-#grid button:hover img {
-  filter: brightness(0.8);
-}
-#grid span {
-  float: left;
-}
 #more {
   margin: 42px auto 0;
   background: #263229;
@@ -248,9 +222,9 @@ h2 {
 [hidden] {
   display: none !important;
 }
-#services,
+#faq,
 footer {
-  background: #222d25;
+  background: #233b32;
   color: white;
 }
 details {
@@ -337,12 +311,7 @@ dialog {
 dialog::backdrop {
   background: #10120ff5;
 }
-dialog img {
-  width: 100%;
-  height: 75svh;
-  object-fit: contain;
-}
-dialog button,
+#preferences button,
 #menu {
   font-size: 30px;
   width: 48px;
@@ -369,7 +338,7 @@ dialog button,
     display: none;
     top: 78px;
     width: 100%;
-    background: #222d25;
+    background: #233b32;
     z-index: 2;
     padding: 25px;
     gap: 24px;
@@ -377,9 +346,6 @@ dialog button,
   nav.open {
     display: flex;
     flex-direction: column;
-  }
-  #grid {
-    grid-template-columns: repeat(2, 1fr);
   }
   #about {
     flex-direction: column;
@@ -445,18 +411,8 @@ dialog button,
   i {
     width: 68px;
   }
-  #grid {
-    gap: 24px 12px;
-  }
-  #grid button,
   footer div {
     font-size: 14px;
-  }
-  #grid button:first-child:not([hidden]) {
-    grid-column: span 2;
-  }
-  #grid button:first-child:not([hidden]) img {
-    aspect-ratio: 1;
   }
   details {
     font-size: 16px;
@@ -471,14 +427,6 @@ dialog button,
   }
   * {
     transition: none !important;
-  }
-}
-@media (max-width: 620px) {
-  #grid button:nth-child(6) {
-    grid-column: span 2;
-  }
-  #grid button:nth-child(6) img {
-    aspect-ratio: 1.4;
   }
 }
 :focus-visible {
@@ -543,28 +491,22 @@ h1 span {
   min-height: 44px;
 }
 .filters button:hover {
-  border-color: #222d25;
+  border-color: #233b32;
 }
 .filters [aria-pressed="true"] {
-  background: #222d25;
+  background: #233b32;
   color: white;
 }
-#grid img {
-  border-radius: 5px;
-}
-#grid button:hover img {
-  transform: translateY(-5px);
-}
-#services,
+#faq,
 footer {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 5vw;
 }
-#services h2 {
+#faq h2 {
   font-size: 4.5vw;
 }
-#services details:last-child {
+#faq details:last-child {
   border-bottom: 1px solid #fff5;
 }
 #about h2 {
@@ -598,8 +540,8 @@ address a:hover {
 }
 #preferences {
   width: min(90vw, 460px);
-  background: #f7f5ed;
-  color: #222d25;
+  background: #f7f4ec;
+  color: #233b32;
   padding: 24px;
   border-radius: 14px;
   max-height: 90svh;
@@ -622,7 +564,7 @@ address a:hover {
 input {
   width: 22px;
   height: 22px;
-  accent-color: #222d25;
+  accent-color: #233b32;
 }
 #preferences p {
   font-size: 1rem;
@@ -644,11 +586,11 @@ html:has(dialog[open]) {
   .outline {
     margin-left: 0;
   }
-  #services,
+  #faq,
   footer {
     grid-template-columns: 1fr;
   }
-  #services h2,
+  #faq h2,
   #about h2 {
     font-size: clamp(38px, 7vw, 62px);
   }
@@ -710,7 +652,6 @@ html:has(dialog[open]) {
     a,
     details,
     label,
-    #grid button,
     #preferences p,
     footer div,
     .outline
@@ -733,12 +674,6 @@ html:has(dialog[open]) {
 .large .intro p {
   max-width: none;
 }
-.large #grid {
-  grid-template-columns: 1fr;
-}
-.large #grid button {
-  grid-column: auto;
-}
 .large .outline {
   font-size: 1.05rem;
 }
@@ -754,7 +689,7 @@ html:has(dialog[open]) {
   background: white;
   color: black;
 }
-.contrast :is(#services, footer, nav, .filters [aria-pressed="true"], #more) {
+.contrast :is(#faq, footer, nav, .filters [aria-pressed="true"], #more) {
   background: black;
   color: white;
 }
@@ -772,14 +707,6 @@ html:has(dialog[open]) {
 }
 .motion * {
   transition: none !important;
-}
-@media (max-width: 620px) {
-  #grid:has(button[hidden]:first-child) button:nth-child(6) {
-    grid-column: auto;
-  }
-  #grid:has(button[hidden]:first-child) button:nth-child(6) img {
-    aspect-ratio: 4/5;
-  }
 }
 nav {
   white-space: nowrap;
