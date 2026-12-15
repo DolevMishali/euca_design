@@ -208,20 +208,23 @@ gallery.onkeydown = (e) => {
 swipe(find("#photo"), (d) => {
   if (find("#compare").hidden) navigate(d);
 });
-[
-  "terrace-pergola",
-  "garden-steps",
-  "outdoor-kitchen",
-  "courtyard-deck",
-].forEach((slug) => {
-  const p = photos.find((p) => p.slug === slug);
-  if (!p) return;
-  const b = document.createElement("button"),
-    img = document.createElement("img");
-  img.loading = "lazy";
-  img.src = thumb(p);
-  img.alt = p.alt;
-  b.append(img);
-  b.onclick = () => openProject(p, true);
-  find("#strip").append(b);
-});
+
+const film = find("#film"),
+  video = film.querySelector("video");
+document.querySelectorAll("[data-film]").forEach(
+  (button) =>
+    (button.onclick = () => {
+      find("#filmName").textContent = button.textContent;
+      video.src = "assets/films/" + button.dataset.film + ".mp4";
+      film.showModal();
+      video.play().catch(() => {
+        /* Native controls allow manual playback. */
+      });
+    }),
+);
+film.querySelector("button").onclick = () => film.close();
+film.onclose = () => {
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+};

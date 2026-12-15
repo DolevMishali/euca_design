@@ -223,7 +223,9 @@
           ><button data-category="cladding" aria-pressed="false">
             חיפויים
           </button>
-          <button data-category="saved" aria-pressed="false">
+          <button data-category="fences" aria-pressed="false">
+            גדרות ושערים</button
+          ><button data-category="saved" aria-pressed="false">
             <svg aria-hidden="true" fill="none"><use href="#heart" /></svg>
             שמורים <span>0</span>
           </button>
@@ -252,8 +254,8 @@
         <figure>
           <img
             loading="lazy"
-            src="assets/projects/shade-ceiling.webp"
-            alt="אור השמש עובר בין סנדות האקליפטוס בתקרה"
+            src="assets/brand/joinery.webp"
+            alt="חיבור בין קורות אקליפטוס עגולות בין העצים"
           />
         </figure>
       </section>
@@ -426,7 +428,25 @@
       <section id="social">
         <small>מהשטח</small>
         <h2>עוד רגעים מהעבודה</h2>
-        <div id="strip"></div>
+        <div id="strip">
+          <button data-film="evening" aria-label="ניגון סרטון חיפוי באור ערב">
+            <img src="assets/films/evening.webp" alt="" loading="lazy" /><span
+              >חיפוי באור ערב</span
+            ></button
+          ><button data-film="shade" aria-label="ניגון סרטון צל בגינה">
+            <img src="assets/films/shade.webp" alt="" loading="lazy" /><span
+              >צל בגינה</span
+            ></button
+          ><button data-film="sauna" aria-label="ניגון סרטון סאונה מעץ">
+            <img src="assets/films/sauna.webp" alt="" loading="lazy" /><span
+              >סאונה מעץ</span
+            ></button
+          ><button data-film="patio" aria-label="ניגון סרטון דק בחצר פנימית">
+            <img src="assets/films/patio.webp" alt="" loading="lazy" /><span
+              >דק בחצר פנימית</span
+            >
+          </button>
+        </div>
         <a href="https://www.instagram.com/euca__design/"
           >לעוד עבודות באינסטגרם <bdi>@euca__design</bdi> ←</a
         >
@@ -435,7 +455,7 @@
         <small>בקשת הצעת מחיר</small>
         <h2>בואו נבנה משהו.</h2>
         <p>
-          ארבע שאלות קצרות, ובסוף הודעה מוכנה לעידן. גם אם עוד לא מדדתם, אפשר
+          חמש שאלות קצרות, ובסוף הודעה מוכנה לעידן. גם אם עוד לא מדדתם, אפשר
           להתחיל.
         </p>
         <button class="pill dark" data-quote>
@@ -480,6 +500,19 @@
         >וואטסאפ</a
       ><button data-quote>הצעת מחיר</button>
     </aside>
+    <dialog id="film" aria-labelledby="filmName">
+      <div class="tools">
+        <strong id="filmName"></strong
+        ><button class="close" aria-label="סגירת הסרטון">×</button>
+      </div>
+      <video
+        controls
+        playsinline
+        muted
+        preload="none"
+        aria-labelledby="filmName"
+      ></video>
+    </dialog>
     <dialog id="gallery" aria-labelledby="projectTitle">
       <div class="tools">
         <button class="close" aria-label="סגירה">×</button
@@ -517,7 +550,7 @@
             ×
           </button>
         </div>
-        <progress max="4" value="1" aria-label="התקדמות"></progress>
+        <progress max="5" value="1" aria-label="התקדמות"></progress>
         <h2 id="question" tabindex="-1"></h2>
         <div id="answers"></div>
         <div class="actions">

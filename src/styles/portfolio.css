@@ -954,3 +954,37 @@ progress::-moz-progress-bar {
     font-size: 1.1rem;
   }
 }
+#strip button {
+  position: relative;
+  text-align: start;
+}
+#strip img {
+  aspect-ratio: 4/5;
+  margin-bottom: 9px;
+}
+#strip button:after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #14251dcf
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5L19 12L8 19Z'/%3E%3C/svg%3E")
+    center/24px no-repeat;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+#film {
+  width: min(92vw, 46vh);
+}
+#film .tools {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+#film video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9/16;
+  max-height: 80dvh;
+  background: black;
+}

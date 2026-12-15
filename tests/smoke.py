@@ -43,6 +43,8 @@ def check(page, url, width):
     assert "1" in page.inner_text("#stepLabel")
     page.check('[value="fence"]')
     page.click("#forward")
+    page.check('[value="בית קרקע"]')
+    page.click("#forward")
     page.check('[value="גינה"]')
     page.click("#forward")
     assert "מטר אורך" in page.inner_text("#answers")
@@ -60,12 +62,12 @@ def check(page, url, width):
     link = urlsplit(page.get_attribute("#handoff", "href"))
     assert link.netloc == "wa.me" and link.path == "/972526503453"
     message = parse_qs(link.query)["text"][0]
-    assert all(word in message for word in ("גדר", "גינה", "עוד לא מדדנו", "רמת גן"))
+    assert all(word in message for word in ("גדר", "בית קרקע", "גינה", "עוד לא מדדנו", "רמת גן"))
     assert "תל אביב" not in message
     page.keyboard.press("Escape")
     assert "רמת גן" not in page.evaluate("JSON.stringify(localStorage)")
     page.click("#choices .pergola")
-    assert page.locator("#grid article:visible").count() == 5
+    assert page.locator("#grid article:visible").count() == 7
     page.click("#selection button")
     assert page.is_checked('[value="pergola"]')
     page.keyboard.press("Escape")
@@ -91,6 +93,9 @@ def check(page, url, width):
         await Promise.all(list.map(i=>{i.loading="eager"; return i.decode()}));
         return list.length >= 11 && new Set(list.map(i=>i.src)).size===list.length;
     }""")
+    page.click("#strip button")
+    page.wait_for_function("document.querySelector('video').currentTime > 0")
+    page.keyboard.press("Escape")
     page.click("#access")
     for setting in ("large","contrast","motion"):
         page.check("#"+setting)
