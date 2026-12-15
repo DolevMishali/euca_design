@@ -1,47 +1,238 @@
 <!doctype html>
 <html lang="he" dir="rtl">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EUCA | פרגולות ועבודות עץ בהתאמה אישית</title>
-<meta name="description" content="עידן וצוות EUCA מתכננים ובונים פרגולות, דקים וחיפויי אקליפטוס לבתים ולעסקים ברחבי הארץ עד באר שבע.">
-<link rel="stylesheet" href="style.css">
-<body>
-<svg style="display:none"><symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" stroke="currentColor" stroke-width="1.6" fill="none"/></symbol></svg>
-<main>
-<section id="home">
-<img id="cover" src="assets/0.webp" alt="חיפוי סנדות במרפסת שמש" fetchpriority="high">
-<header>
-<a href="#home"><img class="logo" src="assets/logo.png" alt="EUCA"></a>
-<nav id="nav"><a href="#home">בית</a><a href="#projects">פרויקטים</a><a href="#services">שירותים</a><a href="#about">אודות</a><a href="#contact">צור קשר</a></nav>
-<a class="pill outline" href="https://wa.me/972526503453">נדבר בוואטסאפ <svg viewBox="0 0 24 24" fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 17A9.6 9.6 0 1 1 7.1 20.3L2.5 21.6Z"/><path d="M8 6.7q-2 1.5-.7 4.2 2.4 4.6 7 6 3 .7 3.6-2.3l-3.2-1.7-1.4 1.6q-2.6-1-4-3.8l1.3-1.4L9.3 6.5Z"/></svg></a>
-<button id="menu" aria-label="תפריט" aria-expanded="false" aria-controls="nav">☰</button>
-</header>
-<div class="intro">
-<small>מומחים בעבודות עץ ואקליפטוס</small>
-<h1>עץ טבעי.<br>עיצוב אישי.</h1>
-<p>פרגולות, דקים וחיפויים בעבודת יד, מהתכנון ועד ההתקנה.</p>
-<a class="pill" href="#projects">לפרויקטים שלנו <svg><use href="#arrow"/></svg></a>
-</div>
-<div class="base">
-<a href="#projects"><svg><use href="#arrow"/></svg> גללו למטה</a>
-<div class="controls" dir="ltr"><button aria-label="לתמונה הבאה"><svg><use href="#arrow"/></svg></button><button aria-label="לתמונה הקודמת"><svg><use href="#arrow"/></svg></button><span aria-live="polite">01</span><i></i>05</div>
-</div>
-</section>
-<section id="projects"><small>מתוך העבודות שלנו</small><h2>פרויקטים נבחרים</h2>
-<div id="grid"></div><button id="more" class="pill">לכל העבודות ＋</button></section>
-<section id="services"><small>מה אנחנו עושים</small><h2>עבודות עץ בהתאמה אישית</h2>
-<details open><summary>פרגולות וקירויים</summary>מתכננים את ההצללה לפי כיוון השמש, גודל המרפסת ואופי השימוש בחצר. בחירת המרווחים בין הסנדות קובעת כמה אור יעבור פנימה.</details>
-<details><summary>דקים ומדרגות</summary>בונים משטחי עץ לפינות ישיבה, שבילים ומדרגות שמחברים בין מפלסי הגינה.</details>
-<details><summary>חיפויי סנדות</summary>מחפים תקרות וחזיתות בסנדות אקליפטוס. ההבדלים הטבעיים בין הגזעים מעניקים לכל משטח מרקם משלו.</details>
-<details><summary>גדרות ושערים</summary>מתאימים את הגובה, המרווחים וגוון העץ למראה הכניסה ולמידת הפרטיות הרצויה.</details>
-</section>
-<section id="about"><img src="assets/1.webp" loading="lazy" alt="אור שמש עובר בין סנדות האקליפטוס"><article><small>על EUCA</small><h2>נעים להכיר, אני עידן.</h2>
-<p>אני והצוות שלי בונים בעץ לבתים פרטיים, לצימרים, למסעדות ולעסקים. החומר האהוב עלינו הוא אקליפטוס. לכל סנדה יש גוון וצורה משלה, ואנחנו בוחרים איך לשלב אותן יחד בשטח.</p>
-<p>אנחנו יוצאים מהרצליה ועובדים ברחבי הארץ עד באר שבע. עובדים גם עם קבלנים ומזמינים אתכם לפנות אלינו לשיתופי פעולה.</p></article></section>
-</main>
-<footer id="contact"><small>צרו קשר</small><h2>מה נבנה יחד?</h2><p>שלחו לעידן תמונה של השטח, מיקום ומידות משוערות ונחשוב יחד על האפשרויות.</p>
-<a class="pill" href="https://wa.me/972526503453?text=היי%20עידן,%20אשמח%20להתייעץ%20לגבי%20פרויקט">שליחת הודעה בוואטסאפ ↖</a>
-<div><a href="tel:+972526503453" dir="ltr">052-650-3453</a><a href="https://www.instagram.com/euca__design/">Instagram ↗</a><a href="#home">חזרה למעלה ↑</a></div></footer>
-<dialog aria-label="גלריית פרויקטים"><button aria-label="סגירה">×</button><img alt=""><div><button aria-label="הקודם">→</button><span></span><button aria-label="הבא">←</button></div></dialog>
-<script src="app.js"></script>
-</body></html>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EUCA | פרגולות ועבודות עץ בהתאמה אישית</title>
+  <meta
+    name="description"
+    content="עידן וצוות EUCA מתכננים ובונים פרגולות, דקים וחיפויי אקליפטוס לבתים ולעסקים ברחבי הארץ עד באר שבע."
+  />
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#222d25" />
+  <link rel="icon" href="assets/icon.svg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HomeAndConstructionBusiness",
+      "name": "EUCA",
+      "telephone": "+972526503453",
+      "sameAs": ["https://www.instagram.com/euca__design/"],
+      "founder": { "@type": "Person", "name": "עידן" }
+    }
+  </script>
+  <body>
+    <a class="skip" href="#projects">דילוג לפרויקטים</a>
+    <svg aria-hidden="true" style="display: none">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path
+          d="M21 12H3m8-8-8 8 8 8"
+          stroke="currentColor"
+          stroke-width="1.6"
+          fill="none"
+        />
+      </symbol>
+    </svg>
+    <main>
+      <section id="home">
+        <img
+          id="cover"
+          src="assets/0.webp"
+          alt="חיפוי סנדות במרפסת שמש"
+          fetchpriority="high"
+        />
+        <header>
+          <a href="#home"
+            ><img class="logo" src="assets/logo.png" alt="EUCA"
+          /></a>
+
+          <a
+            class="pill outline"
+            href="https://wa.me/972526503453?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20EUCA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5%20%D7%90%D7%99%D7%AA%D7%9A%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%A2%D7%A5.%20%D7%9E%D7%AA%D7%99%20%D7%A0%D7%95%D7%97%20%D7%9C%D7%9A%20%D7%9C%D7%93%D7%91%D7%A8%3F"
+            >נדבר בוואטסאפ
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                d="M4 17A9.6 9.6 0 1 1 7.1 20.3L2.5 21.6Z"
+              />
+              <path
+                d="M8 6.7q-2 1.5-.7 4.2 2.4 4.6 7 6 3 .7 3.6-2.3l-3.2-1.7-1.4 1.6q-2.6-1-4-3.8l1.3-1.4L9.3 6.5Z"
+              /></svg
+          ></a>
+          <button
+            id="access"
+            aria-label="הגדרות נגישות"
+            aria-haspopup="dialog"
+            title="נגישות"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="4" r="2" />
+              <path d="M4 8Q12 11 20 8M12 10V14L8 21M12 14L16 21" />
+            </svg></button
+          ><button
+            id="menu"
+            aria-label="תפריט"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            ☰
+          </button>
+          <nav id="nav">
+            <a href="#home">בית</a><a href="#projects">פרויקטים</a
+            ><a href="#services">שירותים</a><a href="#about">אודות</a
+            ><a href="#contact">צור קשר</a>
+          </nav>
+        </header>
+        <div class="intro">
+          <small>עבודות עץ בסנדות אקליפטוס</small>
+          <h1>עץ טבעי.<br /><span>עיצוב אישי.</span></h1>
+          <p>
+            פרגולות, דקים וחיפויים למרפסת ולגינה.<br />עידן וצוות EUCA מלווים
+            אתכם מהתכנון ועד ההתקנה.
+          </p>
+          <a class="pill" href="#projects"
+            >לפרויקטים שלנו <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div class="base">
+          <a href="#projects"
+            ><svg><use href="#arrow" /></svg> גללו למטה</a
+          >
+          <div class="slider">
+            <b id="caption">חיפוי מרפסת בסנדות</b>
+            <div class="controls" dir="ltr">
+              <button aria-label="לתמונה הבאה">
+                <svg><use href="#arrow" /></svg></button
+              ><button aria-label="לתמונה הקודמת">
+                <svg><use href="#arrow" /></svg></button
+              ><span aria-live="polite">01</span><i></i>05
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="projects">
+        <small>מתוך העבודות שלנו</small>
+        <h2>פרויקטים נבחרים</h2>
+        <div class="filters" role="group" aria-label="סינון פרויקטים">
+          <button aria-pressed="true">הכול</button
+          ><button aria-pressed="false">פרגולות</button
+          ><button aria-pressed="false">דקים ומדרגות</button
+          ><button aria-pressed="false">חיפויים</button>
+        </div>
+        <div id="grid"></div>
+        <button id="more" class="pill">לכל העבודות ＋</button>
+      </section>
+      <section id="services">
+        <div>
+          <small>מה אנחנו עושים</small>
+          <h2>עבודות עץ<br />בהתאמה אישית</h2>
+        </div>
+        <div>
+          <details open>
+            <summary>פרגולות וקירויים</summary>
+            מתכננים את ההצללה לפי כיוון השמש, גודל המרפסת ואופי השימוש בחצר.
+            בחירת המרווחים בין הסנדות קובעת כמה אור יעבור פנימה.
+          </details>
+          <details>
+            <summary>דקים ומדרגות</summary>
+            בונים משטחי עץ לפינות ישיבה, שבילים ומדרגות שמחברים בין מפלסי הגינה.
+          </details>
+          <details>
+            <summary>חיפויי סנדות</summary>
+            מחפים תקרות וחזיתות בסנדות אקליפטוס. ההבדלים הטבעיים בין הגזעים
+            מעניקים לכל משטח מרקם משלו.
+          </details>
+          <details>
+            <summary>גדרות ושערים</summary>
+            מתאימים את הגובה, המרווחים וגוון העץ למראה הכניסה ולמידת הפרטיות
+            הרצויה.
+          </details>
+        </div>
+      </section>
+      <section id="about">
+        <img
+          src="assets/1.webp"
+          loading="lazy"
+          alt="אור שמש עובר בין סנדות האקליפטוס"
+        />
+        <article>
+          <small>על EUCA</small>
+          <h2>נעים להכיר, אני עידן.</h2>
+          <p>
+            אני עידן, הבעלים של EUCA. הצוות שלי ואני בונים בעץ לבתים פרטיים,
+            לצימרים, למסעדות ולעסקים. החומר האהוב עלינו הוא אקליפטוס. לכל סנדה
+            יש גוון וצורה משלה, ואנחנו בוחרים איך לשלב אותן יחד בשטח.
+          </p>
+          <p>
+            אנחנו יוצאים מהרצליה ועובדים ברחבי הארץ עד באר שבע. עובדים גם עם
+            קבלנים ומזמינים אתכם לפנות אלינו לשיתופי פעולה.
+          </p>
+          <a
+            class="pill"
+            href="https://wa.me/972526503453?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20EUCA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5%20%D7%90%D7%99%D7%AA%D7%9A%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%A2%D7%A5.%20%D7%9E%D7%AA%D7%99%20%D7%A0%D7%95%D7%97%20%D7%9C%D7%9A%20%D7%9C%D7%93%D7%91%D7%A8%3F"
+            >דברו איתי בוואטסאפ ↖</a
+          >
+        </article>
+      </section>
+    </main>
+    <footer id="contact">
+      <article>
+        <small>צרו קשר</small>
+        <h2>מה נבנה יחד?</h2>
+        <p>
+          שלחו לעידן תמונה של השטח, מיקום ומידות משוערות ונחשוב יחד על
+          האפשרויות.
+        </p>
+        <a
+          class="pill"
+          href="https://wa.me/972526503453?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20EUCA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5%20%D7%90%D7%99%D7%AA%D7%9A%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%A2%D7%A5.%20%D7%9E%D7%AA%D7%99%20%D7%A0%D7%95%D7%97%20%D7%9C%D7%9A%20%D7%9C%D7%93%D7%91%D7%A8%3F"
+          >שליחת הודעה בוואטסאפ ↖</a
+        >
+      </article>
+      <address>
+        <strong>עידן · EUCA</strong
+        ><span>הרצליה | שירות ברחבי הארץ עד באר שבע</span
+        ><a href="tel:+972526503453" dir="ltr">052-650-3453</a
+        ><a href="https://www.instagram.com/euca__design/"
+          ><bdi>@euca__design</bdi> באינסטגרם ↗</a
+        >
+      </address>
+      <div>
+        <span>© EUCA</span><button id="statement">נגישות האתר</button
+        ><a href="#home">חזרה למעלה ↑</a>
+      </div>
+    </footer>
+    <dialog id="gallery" aria-label="גלריית פרויקטים">
+      <button aria-label="סגירה">×</button><img alt="" />
+      <div>
+        <button aria-label="הקודם">→</button><span aria-live="polite"></span
+        ><button aria-label="הבא">←</button>
+      </div>
+    </dialog>
+    <dialog id="preferences" aria-labelledby="prefTitle">
+      <button aria-label="סגירת הגדרות">×</button>
+      <h2 id="prefTitle">נגישות האתר</h2>
+      <label><input type="checkbox" id="large" /> הגדלת טקסט</label>
+      <label><input type="checkbox" id="contrast" /> ניגודיות גבוהה</label>
+      <label><input type="checkbox" id="motion" /> הפחתת תנועה</label>
+      <p>
+        ההעדפות נשמרות בדפדפן זה. אפשר לנווט עם Tab, לעבור בין תמונות בגלריה עם
+        החצים ולסגור חלונות עם Esc.
+      </p>
+      <p>
+        נתקלתם בקושי? אפשר לפנות לעידן בטלפון
+        <a href="tel:+972526503453" dir="ltr">052-650-3453</a> ולציין באיזה חלק
+        באתר ובאיזה מכשיר נתקלתם בבעיה.
+      </p>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
