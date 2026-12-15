@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 185 89" fill="none" stroke="#253b32" stroke-linecap="round" stroke-linejoin="round">
+  <title>עידן</title>
+  <g transform="rotate(-6 97 45) skewX(-9)">
+    <path stroke-width="3.8" d="M145 21c-2 6 8 23 12 24M181 19c2-10-6-3-7 5-3 19-16 25-39 31"/>
+    <path stroke-width="4.2" d="M120 23q4-4 1 12"/>
+    <path stroke-width="3.6" d="M65 28c11-4 31-6 40-5M96 24c-3 8-7 27-4 31"/>
+    <path stroke-width="3.4" d="M49 29c-2-7-4 7-5 14L39 74"/>
+    <path stroke-width="2" d="M39 74c-4 16-10-1 16-9 30-10 71-8 114-8"/>
+    <path stroke-width="1.2" d="M126 59Q58 56 17 69"/>
+  </g>
+</svg>

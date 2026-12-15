@@ -138,9 +138,12 @@
         <h2>פרויקטים נבחרים</h2>
         <div class="filters" role="group" aria-label="סינון פרויקטים">
           <button aria-pressed="true">הכול</button
-          ><button aria-pressed="false">פרגולות</button
-          ><button aria-pressed="false">דקים ומדרגות</button
-          ><button aria-pressed="false">חיפויים</button>
+          ><button data-category="pergolas" aria-pressed="false">פרגולות</button
+          ><button data-category="decks" aria-pressed="false">
+            דקים ומדרגות</button
+          ><button data-category="cladding" aria-pressed="false">
+            חיפויים
+          </button>
         </div>
         <div id="grid"></div>
         <button id="more" class="pill">לכל העבודות ＋</button>
@@ -232,23 +235,50 @@
         </div>
       </section>
       <section id="about">
-        <img
-          src="assets/projects/shade-ceiling.webp"
-          loading="lazy"
-          alt="אור שמש עובר בין סנדות האקליפטוס"
-        />
+        <figure class="profile">
+          <img
+            src="assets/projects/shade-ceiling.webp"
+            loading="lazy"
+            alt="אור שמש עובר בין סנדות האקליפטוס"
+          />
+          <figcaption>
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            >
+              <path d="M12 2 3.34 17h17.32ZM12 22 3.34 7h17.32Z" />
+            </svg>
+            עסק של מילואימניק
+          </figcaption>
+        </figure>
         <article>
-          <small>על EUCA</small>
+          <small>האיש מאחורי EUCA</small>
           <h2>נעים להכיר, אני עידן.</h2>
           <p>
-            אני עידן, הבעלים של EUCA. הצוות שלי ואני בונים בעץ לבתים פרטיים,
-            לצימרים, למסעדות ולעסקים. החומר האהוב עלינו הוא אקליפטוס. לכל סנדה
-            יש גוון וצורה משלה, ואנחנו בוחרים איך לשלב אותן יחד בשטח.
+            כשאתם מבקשים ממני לבנות פרגולה, השאלה הראשונה שלי היא מה קורה
+            מתחתיה. קפה של בוקר בשניים? ארוחת שישי עם כל המשפחה? משם מתחילים
+            לתכנן.
           </p>
           <p>
-            אנחנו יוצאים מהרצליה ועובדים ברחבי הארץ עד באר שבע. עובדים גם עם
-            קבלנים ומזמינים אתכם לפנות אלינו לשיתופי פעולה.
+            אני והצוות שלי עובדים בעיקר עם סנדות אקליפטוס. כל סנדה קצת שונה,
+            ואחד החלקים שאני הכי אוהב בעבודה הוא לבחור אילו מהן יושבות הכי יפה
+            יחד.
           </p>
+          <p>
+            אנחנו יוצאים מהרצליה ועובדים ברחבי הארץ עד באר שבע, עם משפחות, בעלי
+            צימרים, מסעדות וקבלנים.
+          </p>
+          <img
+            class="signature"
+            src="assets/brand/idan-wordmark.svg"
+            width="148"
+            height="71"
+            alt="עידן"
+          />
           <a
             class="pill"
             href="https://wa.me/972526503453?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20EUCA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5%20%D7%90%D7%99%D7%AA%D7%9A%20%D7%9C%D7%92%D7%91%D7%99%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%A2%D7%A5.%20%D7%9E%D7%AA%D7%99%20%D7%A0%D7%95%D7%97%20%D7%9C%D7%9A%20%D7%9C%D7%93%D7%91%D7%A8%3F"

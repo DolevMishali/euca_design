@@ -1,17 +1,67 @@
 const photos = [
-  ["balcony-cladding", "חיפוי מרפסת בסנדות"],
-  ["terrace-pergola", "פרגולה מול הנוף"],
-  ["garden-deck", "דק בגינה"],
-  ["garden-pergola", "פרגולה בחצר"],
-  ["shade-ceiling", "קירוי בסנדות"],
-  ["timber-stairs", "מדרגות עץ"],
-  ["garden-steps", "דק מדורג"],
-  ["courtyard-deck", "רחבת עץ"],
-  ["outdoor-kitchen", "הצללה למטבח חוץ"],
-  ["entrance-pergola", "פרגולה בכניסה"],
+  {
+    slug: "balcony-cladding",
+    title: "חיפוי מרפסת בסנדות",
+    category: "cladding",
+    alt: "סנדות אקליפטוס על חזית ותקרה מעל פינת אוכל במרפסת",
+  },
+  {
+    slug: "entrance-pergola",
+    title: "פרגולה בכניסה לספא בקיסריה",
+    category: "pergolas",
+    alt: "קורות אקליפטוס עגולות תומכות בגג הכניסה",
+  },
+  {
+    slug: "garden-deck",
+    title: "דק בגינה",
+    category: "decks",
+    alt: "דק ארוך בין עצי הגינה לגדר חיה",
+  },
+  {
+    slug: "garden-pergola",
+    title: "פרגולה בחצר",
+    category: "pergolas",
+    alt: "קירוי עץ מעל דלפק בגינה",
+  },
+  {
+    slug: "shade-ceiling",
+    title: "קירוי בסנדות",
+    category: "cladding",
+    alt: "אור שמש עובר דרך סנדות מעל מאוורר תקרה",
+  },
+  {
+    slug: "timber-stairs",
+    title: "מדרגות עץ",
+    category: "decks",
+    alt: "מדרגות עץ רחבות לצד מעקה מתכת",
+  },
+  {
+    slug: "garden-steps",
+    title: "דק מדורג",
+    category: "decks",
+    alt: "מדרגות נמוכות מחברות דק עם שביל עץ בדשא",
+  },
+  {
+    slug: "courtyard-deck",
+    title: "רחבת עץ",
+    category: "decks",
+    alt: "רחבת דק מוארת בשרשרת נורות",
+  },
+  {
+    slug: "outdoor-kitchen",
+    title: "הצללה למטבח חוץ",
+    category: "pergolas",
+    alt: "פרגולת סנדות מעל מטבח חוץ בחצר מרוצפת",
+  },
+  {
+    slug: "terrace-pergola",
+    title: "פרגולה מול הנוף",
+    category: "pergolas",
+    alt: "פרגולה מעל פינת ישיבה במרפסת פתוחה לנוף",
+  },
 ];
 const find = (s) => document.querySelector(s);
-const src = (i) => "assets/projects/" + photos[i][0] + ".webp";
+const src = (i) => "assets/projects/" + photos[i].slug + ".webp";
 const dialog = find("#gallery"),
   cover = find("#cover"),
   menu = find("#menu");
@@ -34,7 +84,7 @@ function rotate(step) {
         .animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700 })
         .finished.then(() => previous.remove());
     });
-  cover.alt = find("#caption").textContent = photos[slide][1];
+  cover.alt = find("#caption").textContent = photos[slide].title;
   find(".controls span").textContent = "0" + (slide + 1);
   find("i").style.setProperty("--progress", (slide + 1) * 20 + "%");
 }
@@ -52,8 +102,8 @@ function show(index) {
   const photo = visible[current];
   const img = find("#gallery img");
   img.src = src(photo);
-  img.alt = descriptions[photo];
-  find("#gallery span").textContent = photos[photo][1];
+  img.alt = photos[photo].alt;
+  find("#gallery span").textContent = photos[photo].title;
   if (!dialog.open) dialog.showModal();
   document.body.style.overflow = "hidden";
 }
@@ -69,25 +119,12 @@ document.onkeydown = (e) => {
   if (dialog.open && ["ArrowLeft", "ArrowRight"].includes(e.key))
     show(current + (e.key === "ArrowLeft" ? 1 : -1));
 };
-const descriptions = [
-  "סנדות אקליפטוס על חזית ותקרה מעל פינת אוכל במרפסת",
-  "פרגולה מעל פינת ישיבה במרפסת פתוחה לנוף",
-  "דק ארוך בין עצי הגינה לגדר חיה",
-  "קירוי עץ מעל דלפק בגינה",
-  "אור שמש עובר דרך סנדות מעל מאוורר תקרה",
-  "מדרגות עץ רחבות לצד מעקה מתכת",
-  "מדרגות נמוכות מחברות דק עם שביל עץ בדשא",
-  "רחבת דק מוארת בשרשרת נורות",
-  "פרגולת סנדות מעל מטבח חוץ בחצר מרוצפת",
-  "קורות אקליפטוס עגולות תומכות בגג הכניסה",
-];
-const categories = [3, 1, 2, 1, 3, 2, 2, 2, 1, 1];
 let visible = photos.map((_, i) => i);
-photos.forEach(([, title], i) => {
+photos.forEach(({ title, alt }, i) => {
   const card = document.createElement("button");
   card.innerHTML =
     '<img loading="lazy" alt="' +
-    descriptions[i] +
+    alt +
     '" src="' +
     src(i) +
     '"><span>←</span>' +
@@ -99,19 +136,20 @@ photos.forEach(([, title], i) => {
 const filters = document.querySelectorAll(".filters button");
 const cards = Array.from(document.querySelectorAll("#grid button"));
 filters.forEach(
-  (button, category) =>
+  (button) =>
     (button.onclick = () => {
+      const category = button.dataset.category;
       filters.forEach((item) =>
         item.setAttribute("aria-pressed", item === button),
       );
       visible = cards
         .map((_, i) => i)
-        .filter((i) => !category || categories[i] === category);
+        .filter((i) => !category || photos[i].category === category);
       cards.forEach(
         (card, i) =>
           (card.hidden = !visible.includes(i) || (!category && i >= 6)),
       );
-      find("#more").hidden = category !== 0;
+      find("#more").hidden = Boolean(category);
     }),
 );
 find("#more").onclick = (e) => {
