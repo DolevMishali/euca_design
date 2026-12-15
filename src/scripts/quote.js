@@ -98,12 +98,9 @@ let step = 0,
   data = [];
 const prompts = [
   "מה בא לכם לבנות?",
-  "בניין קומות או בית קרקע?",
   "גודל ויישוב",
   "זה מה שעידן יקבל",
 ];
-const properties = ["בניין קומות", "בית קרקע", "מבנה אחר"];
-const places = ["גינה", "מרפסת", "גג", "כניסה לבית", "עסק או צימר", "מקום אחר"];
 function sizes() {
   return data[0] === "fence"
     ? [
@@ -134,15 +131,15 @@ function choices(index, options, title) {
     input.type = "radio";
     input.name = "answer" + index;
     input.value = id;
-    input.required = index !== 4;
+    input.required = index !== 2;
     input.checked = data[index] === id;
     input.onchange = () => {
       if (index === 0 && data[0] !== id) {
-        data[3] = undefined;
+        data[1] = undefined;
         if (group.nextElementSibling) group.nextElementSibling.remove();
         data[0] = id;
-        if (!hasRoof()) data[4] = undefined;
-        else choices(4, roofing, "קירוי סנטף · לבחירה");
+        if (!hasRoof()) data[2] = undefined;
+        else choices(2, roofing, "קירוי סנטף · לבחירה");
       }
       data[index] = id;
     };
@@ -152,34 +149,31 @@ function choices(index, options, title) {
   answers.append(group);
 }
 function renderQuestion() {
-  const review = step === 3;
+  const review = step === 2;
   question.textContent = prompts[step];
   find("#stepLabel").textContent = review
     ? "סיכום הבקשה"
-    : "שלב " + (step + 1) + " מתוך 3";
-  find("#quote progress").value = Math.min(step + 1, 3);
+    : "שלב " + (step + 1) + " מתוך 2";
+  find("#quote progress").value = Math.min(step + 1, 2);
   find("#back").hidden = step === 0;
   forward.hidden = review;
-  forward.textContent = step === 2 ? "לבדיקת הפרטים ←" : "המשך ←";
+  forward.textContent = step === 1 ? "לבדיקת הפרטים ←" : "המשך ←";
   handoff.hidden = !review;
   answers.replaceChildren();
   if (step === 0) {
     choices(0, services);
-    if (hasRoof()) choices(4, roofing, "קירוי סנטף · לבחירה");
+    if (hasRoof()) choices(2, roofing, "קירוי סנטף · לבחירה");
   } else if (step === 1) {
-    choices(1, properties);
-    choices(2, places, "איפה בנכס עובדים?");
-  } else if (step === 2) {
-    choices(3, sizes(), "מה הגודל המשוער?");
+    choices(1, sizes(), "מה הגודל המשוער?");
     answers.insertAdjacentHTML(
       "beforeend",
       '<label for="town">באיזה יישוב?</label><input id="town" type="text" autocomplete="off" required maxlength="60" placeholder="למשל, הרצליה">',
     );
     const town = find("#town");
-    town.value = data[5] || "";
+    town.value = data[3] || "";
     town.oninput = () => {
-      data[5] = town.value.trim();
-      town.setCustomValidity(/\p{L}/u.test(data[5]) ? "" : "כתבו את שם היישוב");
+      data[3] = town.value.trim();
+      town.setCustomValidity(/\p{L}/u.test(data[3]) ? "" : "כתבו את שם היישוב");
     };
   } else {
     const work = services.find((s) => s.id === data[0]).name;
@@ -187,15 +181,11 @@ function renderQuestion() {
       hello +
       " ואשמח לקבל הצעת מחיר.\nסוג העבודה: " +
       work +
-      "\nסוג הנכס: " +
-      data[1] +
-      "\nמיקום העבודה: " +
-      data[2] +
       "\nגודל: " +
-      data[3] +
-      (hasRoof() ? "\nקירוי סנטף: " + (data[4] || "טרם הוחלט") : "") +
+      data[1] +
+      (hasRoof() ? "\nקירוי סנטף: " + (data[2] || "טרם הוחלט") : "") +
       "\nיישוב: " +
-      data[5] +
+      data[3] +
       "\nמתי נוח לך לדבר?";
     const summary = document.createElement("p");
     summary.textContent = draft;
@@ -216,7 +206,7 @@ document.querySelectorAll("[data-quote]").forEach(
 );
 quote.querySelector("form").onsubmit = (e) => {
   e.preventDefault();
-  if (step < 3) {
+  if (step < 2) {
     step++;
     renderQuestion();
   }
