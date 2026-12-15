@@ -57,3 +57,7 @@ convert assets/projects/example.webp -resize '640x640>' -quality 82 assets/thumb
 - בדקו שקישורי החיוג והוואטסאפ מציגים את המספר וההודעה הנכונים לפני שליחה.
 
 לפרסום דרך GitHub Pages בחרו ב־Settings → Pages את הענף `main` ואת תיקיית השורש `/(root)`. לאחר הפרסום בדקו את [סטטוס הפריסה](https://github.com/DolevMishali/euca_design/actions).
+
+## פרסום ב־Netlify
+
+בחרו בייבוא מ־GitHub, במאגר הזה ובענף `main`. בחרו שם פנוי כגון `euca-design`. ההגדרות ב־`netlify.toml` בונות את האתר לתיקיית `dist` ומעדכנות את כתובות השיתוף ומפת האתר לפי המשתנה האוטומטי `URL`. אחרי החלפת שם או דומיין הפעילו פריסה חוזרת.
