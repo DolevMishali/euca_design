@@ -988,3 +988,56 @@ progress::-moz-progress-bar {
   max-height: 80dvh;
   background: black;
 }
+#answers fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#answers fieldset label {
+  min-height: 44px;
+  padding: 9px 12px;
+  gap: 6px;
+  flex-grow: 1;
+  justify-content: center;
+  border-radius: 24px;
+  font-size: 16px;
+}
+#answers fieldset input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+#answers label:has(:focus-visible) {
+  outline: 3px solid #966337;
+}
+#answers fieldset label:has(:checked) {
+  background: #233b32;
+  color: white;
+}
+#answers legend,
+#answers label[for="town"] {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+#answers fieldset + fieldset,
+#answers label[for="town"] {
+  margin-top: 20px;
+}
+#answers #town {
+  margin-top: 0;
+  padding: 12px;
+}
+#quote progress {
+  margin-bottom: 18px;
+}
+#quote #question {
+  margin-bottom: 18px;
+}
+#quote .actions {
+  margin-top: 18px;
+}
+#answers fieldset label { position:relative }
+#answers fieldset input { inset:0; width:100%; height:100%; cursor:pointer }
+.large #answers fieldset label { font-size:1.25rem }

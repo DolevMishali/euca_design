@@ -98,13 +98,11 @@ let step = 0,
   data = [];
 const prompts = [
   "מה בא לכם לבנות?",
-  "באיזה סוג נכס מדובר?",
-  "איפה בנכס עובדים?",
-  "מה הגודל המשוער?",
-  "באיזה יישוב?",
+  "בניין קומות או בית קרקע?",
+  "גודל ויישוב",
   "זה מה שעידן יקבל",
 ];
-const properties = ["בניין", "בית קרקע", "מבנה אחר"];
+const properties = ["בניין קומות", "בית קרקע", "מבנה אחר"];
 const places = ["גינה", "מרפסת", "גג", "כניסה לבית", "עסק או צימר", "מקום אחר"];
 function sizes() {
   return data[0] === "fence"
@@ -117,51 +115,71 @@ function sizes() {
       ]
     : ["עד 10 מ״ר", "10–20 מ״ר", "20–40 מ״ר", "מעל 40 מ״ר", "עוד לא מדדנו"];
 }
+const roofing = ["כולל סנטף", "ללא סנטף", "אשמח להתייעץ"];
+function hasRoof() {
+  return ["pergola", "roof", "custom"].includes(data[0]);
+}
+function choices(index, options, title) {
+  const group = document.createElement("fieldset");
+  if (title) {
+    const legend = document.createElement("legend");
+    legend.textContent = title;
+    group.append(legend);
+  } else group.setAttribute("aria-labelledby", "question");
+  for (const item of options) {
+    const name = item.name || item,
+      id = item.id || item;
+    const label = document.createElement("label"),
+      input = document.createElement("input");
+    input.type = "radio";
+    input.name = "answer" + index;
+    input.value = id;
+    input.required = index !== 4;
+    input.checked = data[index] === id;
+    input.onchange = () => {
+      if (index === 0 && data[0] !== id) {
+        data[3] = undefined;
+        if (group.nextElementSibling) group.nextElementSibling.remove();
+        data[0] = id;
+        if (!hasRoof()) data[4] = undefined;
+        else choices(4, roofing, "קירוי סנטף · לבחירה");
+      }
+      data[index] = id;
+    };
+    label.append(input, name);
+    group.append(label);
+  }
+  answers.append(group);
+}
 function renderQuestion() {
-  const review = step === 5;
+  const review = step === 3;
   question.textContent = prompts[step];
   find("#stepLabel").textContent = review
     ? "סיכום הבקשה"
-    : "שאלה " + (step + 1) + " מתוך 5";
-  find("#quote progress").value = Math.min(5, step + 1);
+    : "שלב " + (step + 1) + " מתוך 3";
+  find("#quote progress").value = Math.min(step + 1, 3);
   find("#back").hidden = step === 0;
   forward.hidden = review;
-  forward.textContent = step === 4 ? "לבדיקת הפרטים ←" : "המשך ←";
+  forward.textContent = step === 2 ? "לבדיקת הפרטים ←" : "המשך ←";
   handoff.hidden = !review;
   answers.replaceChildren();
-  if (step < 4) {
-    const options =
-      step === 0
-        ? services
-        : (step === 1 ? properties : step === 2 ? places : sizes()).map(
-            (name) => ({ name, id: name }),
-          );
-    const group = document.createElement("fieldset");
-    group.setAttribute("aria-labelledby", "question");
-    options.forEach(({ id, name }) => {
-      const label = document.createElement("label");
-      const input = document.createElement("input");
-      input.type = "radio";
-      input.name = "answer";
-      input.value = id;
-      input.required = true;
-      input.checked = data[step] === id;
-      input.onchange = () => {
-        if (step === 0 && data[0] !== id) data[3] = undefined;
-        data[step] = id;
-      };
-      label.append(input, name);
-      group.append(label);
-    });
-    answers.append(group);
-  } else if (step === 4) {
-    answers.innerHTML =
-      '<label for="town">שם העיר או היישוב בלבד</label><input id="town" type="text" autocomplete="off" required maxlength="60" placeholder="למשל, הרצליה">';
+  if (step === 0) {
+    choices(0, services);
+    if (hasRoof()) choices(4, roofing, "קירוי סנטף · לבחירה");
+  } else if (step === 1) {
+    choices(1, properties);
+    choices(2, places, "איפה בנכס עובדים?");
+  } else if (step === 2) {
+    choices(3, sizes(), "מה הגודל המשוער?");
+    answers.insertAdjacentHTML(
+      "beforeend",
+      '<label for="town">באיזה יישוב?</label><input id="town" type="text" autocomplete="off" required maxlength="60" placeholder="למשל, הרצליה">',
+    );
     const town = find("#town");
-    town.value = data[4] || "";
+    town.value = data[5] || "";
     town.oninput = () => {
-      data[4] = town.value.trim();
-      town.setCustomValidity(/\p{L}/u.test(data[4]) ? "" : "כתבו את שם היישוב");
+      data[5] = town.value.trim();
+      town.setCustomValidity(/\p{L}/u.test(data[5]) ? "" : "כתבו את שם היישוב");
     };
   } else {
     const work = services.find((s) => s.id === data[0]).name;
@@ -175,8 +193,9 @@ function renderQuestion() {
       data[2] +
       "\nגודל: " +
       data[3] +
+      (hasRoof() ? "\nקירוי סנטף: " + (data[4] || "טרם הוחלט") : "") +
       "\nיישוב: " +
-      data[4] +
+      data[5] +
       "\nמתי נוח לך לדבר?";
     const summary = document.createElement("p");
     summary.textContent = draft;
@@ -197,7 +216,7 @@ document.querySelectorAll("[data-quote]").forEach(
 );
 quote.querySelector("form").onsubmit = (e) => {
   e.preventDefault();
-  if (step < 5) {
+  if (step < 3) {
     step++;
     renderQuestion();
   }
