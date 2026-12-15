@@ -18,6 +18,12 @@ const photos = [
     alt: "דק ארוך בין עצי הגינה לגדר חיה",
   },
   {
+    slug: "pendant-pergola",
+    title: "פינת ישיבה בתל אביב",
+    category: "pergolas",
+    alt: "פרגולת אקליפטוס עם מנורות קלועות מעל פינת ישיבה",
+  },
+  {
     slug: "garden-pergola",
     title: "פרגולה בחצר",
     category: "pergolas",
